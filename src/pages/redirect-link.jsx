@@ -8,7 +8,7 @@ import {BarLoader} from "react-spinners";
 const RedirectLink = () => {
   const {id} = useParams();
 
-  const {loading, data, fn} = useFetch(getLongUrl, id);
+  const {loading, data, fn, error} = useFetch(getLongUrl, id);
 
   const {loading: loadingStats, fn: fnStats} = useFetch(storeClicks, {
     id: data?.id,
@@ -33,6 +33,16 @@ const RedirectLink = () => {
         <br />
         Redirecting...
       </>
+    );
+  }
+
+  if (error || !data) {
+    return (
+      <div className="flex flex-col items-center justify-center gap-4 mt-20">
+        <h1 className="text-4xl font-bold text-red-500">Link Not Found</h1>
+        <p className="text-gray-400">The short URL you&apos;re looking for doesn&apos;t exist.</p>
+        <a href="/" className="text-blue-400 hover:underline">Go to Homepage</a>
+      </div>
     );
   }
 

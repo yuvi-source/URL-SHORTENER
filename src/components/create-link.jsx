@@ -126,7 +126,7 @@ export function CreateLink() {
             onChange={handleChange}
           />
         </div>
-        {error && <Error message={errors.message} />}
+        {error && <Error message={error.message} />}
         <DialogFooter className="sm:justify-start">
           <Button
             type="button"
